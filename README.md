@@ -100,4 +100,11 @@ psql -h localhost -U kenko_app -d kenko -f db/03_sample_data.sql
 | --- | --- | --- |
 | `postgresql-42.7.15.jar` | JDBC ドライバ | BSD-2-Clause |
 | `taglibs-standard-spec/impl-1.2.5.jar` | JSTL | Apache-2.0 |
-| `servlet-api.jar` | コンパイル用（Tomcat 9.0.125 のもの） | Apache-2.0 |
+| `servlet-api.jar` | コンパイル用（Tomcat 9.0.125 のもの） | Apache-2.0。中の XML スキーマ定義（`.xsd`）の一部は CDDL-1.0 |
+
+どれも公式の配布物を変更せずに置いています。著作権表示とライセンスの全文は、各 jar の `META-INF` にあります。CDDL-1.0 のファイルの一覧と入手元は、`servlet-api.jar` の `META-INF/NOTICE` に書かれています。
+
+## ライセンス
+
+このリポジトリの [LICENSE](LICENSE)（Unlicense）は、ここで作ったコードと文書だけに適用されます。
+同梱している jar には適用されません。jar は、上の表にあるそれぞれのライセンスに従います。
