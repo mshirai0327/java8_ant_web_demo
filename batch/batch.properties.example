@@ -1,0 +1,6 @@
+# 同じ場所に batch.properties という名前でコピーして使う（Git には入らない）
+db.url=jdbc:postgresql://localhost:5432/kenko
+db.user=kenko_app
+db.password=kenko_pass
+# CSV の出力先。相対パスは、バッチのフォルダが基準になる
+out.dir=out
