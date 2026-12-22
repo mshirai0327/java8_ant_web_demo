@@ -1,0 +1,30 @@
+# 練習用の DB と Linux サーバー。使い方は docs/linux.md
+name: kenko
+services:
+  # Eclipse から起動したアプリも、この DB につながる（localhost:5432）
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      TZ: Asia/Tokyo
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./db/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+      - ../db:/sql:ro
+      - db-data:/var/lib/postgresql/data
+
+  # Tomcat が動く Linux サーバーの代わり。Eclipse の Tomcat（8080）とぶつからないよう 8081 で公開
+  server:
+    build: ./server
+    hostname: kenko-ap01
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      # 練習用のログを置いてある
+      - ../practice/logs:/practice/logs:ro
+
+volumes:
+  db-data:

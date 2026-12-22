@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DB の接続先だけが手元と違う（localhost ではなく db） -->
+<Context>
+  <Resource name="jdbc/kenko" auth="Container" type="javax.sql.DataSource"
+            driverClassName="org.postgresql.Driver"
+            url="jdbc:postgresql://db:5432/kenko"
+            username="kenko_app" password="kenko_pass"
+            maxTotal="10" maxIdle="5" maxWaitMillis="10000"/>
+</Context>
