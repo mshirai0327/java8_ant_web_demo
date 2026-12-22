@@ -1,0 +1,15 @@
+# ビルド成果物
+/build/
+/dist/
+*.class
+
+# 個人の環境ごとに違う設定（パスワードを含む）
+/WebContent/META-INF/context.xml
+/batch/batch.properties
+/batch/out/
+
+# Eclipse / OS
+.metadata/
+Thumbs.db
+Desktop.ini
+.DS_Store

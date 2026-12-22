@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ant のビルド定義。Eclipse では build.xml を右クリック → 実行 → Ant ビルド
+    ant          war を作る（dist/kenko-kanri.war）
+    ant clean    作ったものを消す
+    ant deploy   -Dtomcat.home=... で指定した Tomcat に war を置く
+    ant batch    バッチ用の jar を作る（dist/batch）
+-->
+<project name="kenko-kanri" default="war" basedir=".">
+
+  <property name="src.dir" value="src"/>
+  <property name="web.dir" value="WebContent"/>
+  <!-- build/classes は Eclipse の出力先なので、Ant は build/ant を使う -->
+  <property name="classes.dir" value="build/ant/classes"/>
+  <property name="dist.dir" value="dist"/>
+  <property name="java.version.target" value="1.8"/>
+
+  <path id="compile.classpath">
+    <!-- lib: コンパイルにだけ使う。Tomcat が持っているので war には入れない -->
+    <fileset dir="lib" includes="*.jar"/>
+    <!-- WEB-INF/lib: 実行時にも使う。war に入る -->
+    <fileset dir="${web.dir}/WEB-INF/lib" includes="*.jar"/>
+  </path>
+
+  <target name="clean">
+    <delete dir="build/ant"/>
+    <delete dir="${dist.dir}"/>
+  </target>
+
+  <target name="compile">
+    <mkdir dir="${classes.dir}"/>
+    <javac srcdir="${src.dir}" destdir="${classes.dir}" encoding="UTF-8"
+           source="${java.version.target}" target="${java.version.target}"
+           includeantruntime="false" debug="true">
+      <classpath refid="compile.classpath"/>
+    </javac>
+    <copy todir="${classes.dir}">
+      <fileset dir="${src.dir}" excludes="**/*.java"/>
+    </copy>
+  </target>
+
+  <target name="war" depends="compile">
+    <fail message="WebContent/META-INF/context.xml がありません。context.xml.example をコピーして作ってください">
+      <condition><not><available file="${web.dir}/META-INF/context.xml"/></not></condition>
+    </fail>
+    <mkdir dir="${dist.dir}"/>
+    <war destfile="${dist.dir}/${ant.project.name}.war" webxml="${web.dir}/WEB-INF/web.xml">
+      <fileset dir="${web.dir}" excludes="WEB-INF/web.xml,META-INF/*.example"/>
+      <classes dir="${classes.dir}"/>
+    </war>
+  </target>
+
+  <target name="deploy" depends="war">
+    <fail message="-Dtomcat.home=Tomcatのフォルダ を指定してください" unless="tomcat.home"/>
+    <copy file="${dist.dir}/${ant.project.name}.war" todir="${tomcat.home}/webapps" overwrite="true"/>
+  </target>
+
+  <target name="batch" depends="compile">
+    <mkdir dir="${dist.dir}/batch/lib"/>
+    <jar destfile="${dist.dir}/batch/lib/${ant.project.name}-batch.jar" basedir="${classes.dir}"/>
+    <copy todir="${dist.dir}/batch/lib">
+      <fileset dir="${web.dir}/WEB-INF/lib" includes="postgresql-*.jar"/>
+    </copy>
+    <copy todir="${dist.dir}/batch">
+      <fileset dir="batch" excludes="out/**"/>
+    </copy>
+    <chmod dir="${dist.dir}/batch" perm="755" includes="*.sh"/>
+  </target>
+</project>

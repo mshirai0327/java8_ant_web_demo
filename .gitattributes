@@ -1,0 +1,8 @@
+* text=auto
+*.java text eol=lf
+*.jsp  text eol=lf
+*.sql  text eol=lf
+*.sh   text eol=lf
+# Windows のバッチファイルは CRLF でないと正しく動かないことがある
+*.bat  text eol=crlf
+*.jar  binary
