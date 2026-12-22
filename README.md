@@ -29,6 +29,8 @@
 - Tomcat 9（zip を展開するだけ）
 - PostgreSQL。または Docker Desktop
 
+**1つずつの入れ方は、[Windows の開発環境を作る](docs/setup-windows.md) にあります。** Docker を使わず、PC をなるべく汚さない手順です。
+
 ### 2. DB を作る
 
 **Docker を使う場合**（このフォルダで実行）
@@ -39,10 +41,10 @@ docker compose -f docker/compose.yml up -d db
 
 テーブルとサンプルデータも自動で入ります。
 
-**PostgreSQL をインストールした場合**（`psql` に PATH を通しておく）
+**PostgreSQL を PC に入れた場合**（コマンドプロンプトで。[くわしい手順](docs/setup-windows.md#6-db-とテーブルを作る)）
 
 ```
-psql -U postgres -f db/00_create_database.sql
+psql -h localhost -U postgres -f db/00_create_database.sql
 psql -h localhost -U kenko_app -d kenko -f db/01_create_table.sql
 psql -h localhost -U kenko_app -d kenko -f db/02_master_data.sql
 psql -h localhost -U kenko_app -d kenko -f db/03_sample_data.sql
@@ -88,6 +90,7 @@ psql -h localhost -U kenko_app -d kenko -f db/03_sample_data.sql
 
 ## 次に読むもの
 
+- [Windows の開発環境を作る](docs/setup-windows.md) — Docker を使わない手順
 - [設計メモ](docs/design.md) — 画面、テーブル、処理の流れ
 - [課題](docs/tasks.md) — システムを大きくしていく練習
 - [Linux の課題](docs/linux.md) — 配置、ログ調査、cron
